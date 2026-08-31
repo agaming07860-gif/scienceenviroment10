@@ -1,0 +1,8 @@
+{
+  "name": "Class 10 Science Notes",
+  "description": "Comprehensive chapter-wise notes, formulas, reactions, diagrams, and question bank for Class 10 Physics, Chemistry, and Biology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
