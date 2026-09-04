@@ -1,41 +1,87 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ivory: #090E17;
+  --color-cream: #111C2D;
+  --color-richblack: #F8FAFC;
+  --color-slate-custom: #94A3B8;
+  --color-warmgray: #273852;
+  --color-gold: #FBBF24;
+  --color-physics: #3B82F6;
+  --color-chemistry: #10B981;
+  --color-biology: #F43F5E;
+}
+
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #F0F7FF;
-    color: #0F2438;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #090E17;
+    color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Crisp modern headings matching photo */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 800;
   }
 }
 
-/* Light blue smooth scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Crisp modern display typography matching the photo */
+.font-display,
+.font-headline,
+.font-serif,
+.font-editorial-serif,
+.font-arshad {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: -0.025em;
+  font-weight: 800;
 }
 
-::-webkit-scrollbar-track {
-  background: #E8F2FC;
+/* Custom scrollbar and touch utilities for responsive devices */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #BAE6FD;
-  border-radius: 4px;
+/* Smooth touch scrolling */
+.touch-pan-x {
+  -webkit-overflow-scrolling: touch;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #38BDF8;
+/* Safe area insets for mobile devices with notches / home bars */
+.safe-area-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 /* Crisp print styling */
 @media print {
   body {
-    background: white !important;
-    color: black !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    line-height: 1.4;
   }
-  header, footer, .no-print {
+  header, footer, nav, .no-print, [id^="quick-revision"], #ncert-activities-nav-btn {
+    display: none !important;
+  }
+  .book-print-activity {
+    box-shadow: none !important;
+    border: 1px solid #000000 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin-bottom: 2rem !important;
+  }
+  /* If an activity is targeted for single printing */
+  body:has(.print-focus-target) .book-print-activity:not(.print-focus-target) {
     display: none !important;
   }
 }
-
 

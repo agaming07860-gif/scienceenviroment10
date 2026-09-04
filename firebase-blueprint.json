@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Firebase Schema Blueprint",
+  "description": "Firestore schema for Class 10 Science Shared Notes and Community Handouts",
+  "collections": [
+    {
+      "path": "shared_notes",
+      "description": "Public repository of Class 10 Science study notes, formulas, diagrams, and PDFs uploaded by students and teachers",
+      "rules": {
+        "read": "true",
+        "create": "true",
+        "update": "true",
+        "delete": "false"
+      },
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "subject": { "type": "string", "enum": ["physics", "chemistry", "biology"] },
+          "chapterId": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "author": { "type": "string" },
+          "date": { "type": "string" },
+          "fileData": { "type": "string" },
+          "fileType": { "type": "string" },
+          "fileName": { "type": "string" },
+          "fileSize": { "type": "string" },
+          "notesText": { "type": "string" },
+          "keyFormulas": { "type": "array", "items": { "type": "string" } },
+          "examTips": { "type": "array", "items": { "type": "string" } },
+          "likes": { "type": "number" },
+          "views": { "type": "number" },
+          "isUserUploaded": { "type": "boolean" },
+          "createdAt": { "type": "number" }
+        },
+        "required": ["title", "subject", "chapterId", "author"]
+      }
+    }
+  ]
+}

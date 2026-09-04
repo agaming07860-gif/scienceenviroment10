@@ -9,7 +9,8 @@ export type ResourceType =
   | 'diagrams'
   | 'questions'
   | 'practice'
-  | 'revision';
+  | 'revision'
+  | 'activities';
 
 export type BoardType = 'cbse' | 'icse' | 'state';
 
@@ -68,6 +69,27 @@ export interface QuestionItem {
   keyConcept: string;
 }
 
+export interface NCERTActivity {
+  id: string;
+  activityNumber: string; // e.g. "Activity 1.1"
+  chapterNumber: number;
+  chapterId: string;
+  chapterTitle: string;
+  subject: SubjectId;
+  title: string;
+  objective: string;
+  materialsRequired: string[];
+  procedure: string[];
+  observation: string;
+  chemicalEquationOrFormula?: string;
+  conclusionAndInference: string;
+  boardQuestionsAndViva: {
+    question: string;
+    answer: string;
+  }[];
+  precautions?: string[];
+}
+
 export interface Chapter {
   id: string;
   subject: SubjectId;
@@ -82,6 +104,7 @@ export interface Chapter {
   reactions?: ReactionItem[];
   diagrams?: DiagramItem[];
   questions: QuestionItem[];
+  activities?: NCERTActivity[];
   revisionOneShot: {
     keyTakeaways: string[];
     quickFormulasOrRules: string[];
@@ -103,6 +126,14 @@ export interface Chapter {
   };
 }
 
+export interface UploadedNoteSection {
+  heading: string;
+  body: string;
+  points?: string[];
+  formulaOrReaction?: string;
+  examTip?: string;
+}
+
 export interface UploadedResource {
   id: string;
   subject: SubjectId;
@@ -112,9 +143,15 @@ export interface UploadedResource {
   description: string;
   author: string;
   date: string;
-  fileData?: string; // base64 or text notes
+  fileData?: string; // base64 data URL, blob url, or text notes
+  fileType?: 'image' | 'pdf' | 'text' | 'rich';
   fileName?: string;
   fileSize?: string;
   likes: number;
   views: number;
+  isUserUploaded?: boolean;
+  notesText?: string;
+  customSections?: UploadedNoteSection[];
+  keyFormulas?: string[];
+  examTips?: string[];
 }
