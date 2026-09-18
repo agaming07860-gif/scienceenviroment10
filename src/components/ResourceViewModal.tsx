@@ -213,9 +213,18 @@ export const ResourceViewModal: React.FC<ResourceViewModalProps> = ({
                 {resource.type.toUpperCase()}
               </span>
               {chapter && (
-                <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#19263E] text-slate-200 border border-[#273852]">
-                  Ch {chapter.chapterNumber}: {chapter.title}
-                </span>
+                <button
+                  onClick={() => {
+                    onClose();
+                    onSelectChapter(resource.chapterId);
+                  }}
+                  className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#19263E] hover:bg-[#223555] text-[#38BDF8] hover:text-white border border-[#273852] hover:border-[#38BDF8] flex items-center gap-1 transition-colors"
+                  title="Click to open full topic and chapter study portal"
+                >
+                  <BookOpen className="w-3 h-3 text-[#38BDF8]" />
+                  <span>Topic: Ch {chapter.chapterNumber} • {chapter.title}</span>
+                  <ArrowRight className="w-2.5 h-2.5" />
+                </button>
               )}
               {resource.isUserUploaded && (
                 <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-300 border border-emerald-600/50 flex items-center gap-1">
@@ -231,6 +240,19 @@ export const ResourceViewModal: React.FC<ResourceViewModalProps> = ({
 
           {/* Quick Action Toolbar */}
           <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+            <button
+              onClick={() => {
+                onClose();
+                onSelectChapter(resource.chapterId);
+              }}
+              className="px-3 py-2 bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs"
+              title="Open full topic and notes for this chapter"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span className="hidden sm:inline">Open Topic</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+
             <button
               onClick={handleCopyNotes}
               className="p-2 border border-[#273852] hover:border-[#273852] text-[#F8FAFC] text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 bg-[#090E17]"
@@ -274,12 +296,12 @@ export const ResourceViewModal: React.FC<ResourceViewModalProps> = ({
         </div>
 
         {/* Reader Sub-Toolbar: Controls for Theme, Font Size & Tabs */}
-        <div className="bg-[#19263E] border-b border-[#273852] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
+        <div className="bg-[#19263E] border-b border-[#273852] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs shrink-0">
           {/* Navigation Tabs */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full pb-0.5">
             <button
               onClick={() => setActiveTab('content')}
-              className={`px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap ${
                 activeTab === 'content'
                   ? 'bg-[#3B82F6] text-white'
                   : 'text-slate-200 hover:bg-[#273852]'
@@ -289,7 +311,7 @@ export const ResourceViewModal: React.FC<ResourceViewModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('overview')}
-              className={`px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap ${
                 activeTab === 'overview'
                   ? 'bg-[#3B82F6] text-white'
                   : 'text-slate-200 hover:bg-[#273852]'
@@ -299,7 +321,7 @@ export const ResourceViewModal: React.FC<ResourceViewModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('formulas')}
-              className={`px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap ${
                 activeTab === 'formulas'
                   ? 'bg-[#3B82F6] text-white'
                   : 'text-slate-200 hover:bg-[#273852]'

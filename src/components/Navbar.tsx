@@ -25,7 +25,6 @@ interface NavbarProps {
   onOpenUpload: () => void;
   onOpenRevisionHub: () => void;
   onOpenActivitiesHub: () => void;
-  onOpenPopularNotes?: () => void;
   onOpenDiagramsPack?: () => void;
   onOpenBookmarks: () => void;
   onSelectSubject: (subject: SubjectId) => void;
@@ -43,7 +42,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenUpload,
   onOpenRevisionHub,
   onOpenActivitiesHub,
-  onOpenPopularNotes,
   onOpenDiagramsPack,
   onOpenBookmarks,
   onSelectSubject,
@@ -115,78 +113,58 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#090E17]/95 backdrop-blur-md border-b border-[#273852]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-18 gap-2 sm:gap-4 md:gap-6">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 sm:h-16 md:h-18 gap-1.5 sm:gap-3 md:gap-4 lg:gap-6">
             {/* Logo & Brand: Kendriya Vidyalaya Andrews Ganj with Top-Left Quick Actions */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3 shrink-0 min-w-0">
               <div
                 id="header-kvs-brand"
-                className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0 min-w-0"
+                className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3 cursor-pointer group shrink-0 min-w-0"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onGoHome();
                 }}
                 title="Kendriya Vidyalaya Andrews Ganj - Class 10 Science Portal"
               >
-                {/* Photo on the top left side */}
-                <div className="relative shrink-0 rounded-sm overflow-hidden p-0.5 bg-[#2E2A72] border border-[#4840A8]/80 shadow-md group-hover:border-[#38BDF8] transition-colors">
+                {/* Kendriya Vidyalaya Logo - Transparent Background */}
+                <div className="relative shrink-0 flex items-center justify-center">
                   <img
                     src="/kvs_andrews_ganj_logo.svg"
                     alt="Kendriya Vidyalaya Andrews Ganj"
-                    className="w-10 h-8 sm:w-12 sm:h-10 object-contain"
+                    className="w-7 h-6 sm:w-8 sm:h-7 md:w-9 md:h-8 object-contain filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
                     referrerPolicy="no-referrer"
                   />
                 </div>
 
-                {/* At the photo right side: KENDRIYA VIDYALAYA ANDREWS GANJ */}
+                {/* At the photo right side: School Name & Subtitle */}
                 <div className="flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] sm:text-xs md:text-sm lg:text-[15px] font-black tracking-wider text-[#F8FAFC] uppercase group-hover:text-[#38BDF8] transition-colors leading-tight truncate sm:whitespace-nowrap">
+                    {/* Mobile: concise name to prevent clipping */}
+                    <span className="inline-block sm:hidden text-[9px] font-bold tracking-tight text-[#F8FAFC] uppercase group-hover:text-[#38BDF8] transition-colors leading-tight truncate max-w-[130px]">
+                      KV ANDREWS GANJ
+                    </span>
+                    {/* Tablet, Laptop & Desktop: full title in small, compact typography */}
+                    <span className="hidden sm:inline-block text-[10px] md:text-[10.5px] lg:text-[11px] font-bold tracking-tight text-[#E2E8F0] uppercase group-hover:text-[#38BDF8] transition-colors leading-tight truncate md:whitespace-nowrap">
                       KENDRIYA VIDYALAYA ANDREWS GANJ
                     </span>
-                    <span className="hidden 2xl:inline-block text-[8px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-1.5 py-0.2 shadow-xs">
-                      ARSHAD
+                    <span className="hidden md:inline-block text-[8px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-1 py-0.2 rounded shadow-xs">
+                      BY ARSHAD
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold text-[#94A3B8] leading-tight mt-0.5">
-                    <span className="text-[#38BDF8] font-bold">Class 10 Science</span>
+                  <div className="flex items-center gap-1 sm:gap-1.5 text-[8.5px] sm:text-[9px] font-medium text-[#94A3B8] leading-tight mt-0.5">
+                    <span className="text-[#38BDF8] font-semibold">Class 10 Science</span>
                     <span className="text-slate-600 hidden xs:inline">•</span>
                     <span className="hidden xs:inline text-slate-300">Notes &amp; NCERT Lab</span>
-                    <span className="hidden md:inline-block text-[8px] font-bold uppercase tracking-wider bg-[#19263E] text-slate-300 px-1.5 py-0.2 border border-[#273852]">
+                    <span className="hidden xl:inline-block text-[7.5px] font-bold uppercase tracking-wider bg-[#19263E] text-slate-300 px-1 py-0.2 border border-[#273852]">
                       CBSE
                     </span>
                   </div>
                 </div>
               </div>
-
-              {/* Moved to Top Left Side: Revision and Notes & Handouts */}
-              <div className="hidden lg:flex items-center gap-1.5 border-l border-[#273852] pl-2 sm:pl-3">
-                <button
-                  id="topleft-revision-btn"
-                  onClick={onOpenRevisionHub}
-                  className="flex items-center gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 bg-[#090E17] hover:bg-[#19263E] border border-[#273852] text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white transition-colors select-none"
-                  title="Open Quick Revision Hub"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#F4C542]" />
-                  <span>Revision</span>
-                </button>
-
-                {onOpenPopularNotes && (
-                  <button
-                    id="topleft-notes-btn"
-                    onClick={onOpenPopularNotes}
-                    className="flex items-center gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 bg-[#090E17] hover:bg-[#19263E] border border-[#273852] text-xs font-bold uppercase tracking-wider text-[#38BDF8] hover:text-white transition-colors select-none"
-                    title="Browse Popular Notes & Handouts Archive"
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>Notes &amp; Handouts</span>
-                  </button>
-                )}
-              </div>
             </div>
 
-            {/* Tablet & Desktop Subject Tabs */}
-            <div ref={dropdownRef} className="hidden md:flex items-center border-l border-r border-[#273852] px-1 lg:px-2 h-10 relative shrink-0">
+            {/* Laptop & Desktop Subject Tabs with Accessible Dropdowns */}
+            <div ref={dropdownRef} className="hidden lg:flex items-center border-l border-r border-[#273852] px-1 lg:px-2 h-10 relative shrink-0">
               {subjectsList.map((sub) => {
                 const isOpen = activeSubjectTab === sub.id;
                 const subChapters = allChapters.filter((c) => c.subject === sub.id);
@@ -196,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       id={`nav-tab-${sub.id}`}
                       onClick={() => handleTabClick(sub.id)}
-                      className={`flex items-center gap-1 lg:gap-1.5 px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-wider transition-colors ${
+                      className={`flex items-center gap-1 lg:gap-1.5 px-2 lg:px-2.5 py-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-wider transition-colors ${
                         isOpen
                           ? 'bg-[#3B82F6] text-white'
                           : `text-[#F8FAFC] hover:bg-[#19263E] hover:${sub.color}`
@@ -204,7 +182,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       title={`Click to view all ${sub.name} chapters`}
                     >
                       <span>{sub.icon}</span>
-                      <span>{sub.name}</span>
+                      <span className="hidden xl:inline">{sub.name}</span>
+                      <span className="inline xl:hidden">{sub.name.slice(0, 4)}</span>
                       <ChevronDown className={`w-3 h-3 transition-transform ${isOpen ? 'rotate-180 text-white' : 'text-[#94A3B8]'}`} />
                     </button>
 
@@ -265,13 +244,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
             </div>
 
-            {/* Desktop & Mobile Actions */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Desktop Global Search Button */}
+            {/* Desktop, Tablet & Mobile Actions */}
+            <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0">
+              {/* Global Search Button (Visible on sm: and up) */}
               <button
                 id="desktop-search-btn"
                 onClick={onOpenSearch}
-                className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#090E17] hover:bg-[#19263E] border border-[#273852] text-xs font-semibold text-[#94A3B8] hover:text-white transition-colors"
+                className="hidden sm:flex items-center gap-1.5 px-2 md:px-2.5 py-1.5 bg-[#090E17] hover:bg-[#19263E] border border-[#273852] text-xs font-semibold text-[#94A3B8] hover:text-white transition-colors"
                 title="Search chapters, topics, notes (Ctrl+K)"
               >
                 <Search className="w-3.5 h-3.5 text-[#3B82F6]" />
@@ -281,52 +260,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </kbd>
               </button>
 
-              {/* Desktop Activities Lab Button */}
+              {/* Direct Search Button for Mobile Phones */}
               <button
-                id="desktop-activities-btn"
-                onClick={onOpenActivitiesHub}
-                className={`hidden md:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
-                  isActivitiesHubOpen
-                    ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
-                    : 'bg-[#090E17] hover:bg-[#19263E] text-yellow-400 hover:text-yellow-300 border-[#273852]'
-                }`}
-                title="Open Complete NCERT Practical Activities Lab (Chapter-wise)"
+                id="mobile-header-search-btn"
+                onClick={onOpenSearch}
+                className="sm:hidden p-1.5 text-slate-300 bg-[#111C2D] hover:bg-[#19263E] border border-[#273852] transition-colors"
+                aria-label="Search Chapters and Notes"
+                title="Search (Ctrl+K)"
               >
-                <FlaskConical className="w-3.5 h-3.5 text-yellow-400" />
-                <span>Activities Lab</span>
+                <Search className="w-4 h-4 text-[#3B82F6]" />
               </button>
 
-              {/* Desktop Upload Notes CTA */}
-              <button
-                id="desktop-upload-btn"
-                onClick={onOpenUpload}
-                className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
-                title="Upload and Share Study Material"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span className="hidden lg:inline">Upload</span>
-              </button>
-
-              {/* Desktop Bookmarks Counter Button */}
-              <button
-                id="desktop-bookmarks-btn"
-                onClick={onOpenBookmarks}
-                className="hidden md:flex items-center gap-1.5 px-2 py-1.5 bg-[#090E17] hover:bg-[#19263E] border border-[#273852] text-xs font-semibold text-slate-300 hover:text-white transition-colors"
-                title="View Saved Bookmarks"
-              >
-                <Bookmark className={`w-3.5 h-3.5 ${bookmarkedCount > 0 ? 'text-yellow-400 fill-yellow-400' : ''}`} />
-                {bookmarkedCount > 0 && (
-                  <span className="px-1 text-[10px] font-bold bg-[#3B82F6] text-white">
-                    {bookmarkedCount}
-                  </span>
-                )}
-              </button>
-
-              {/* Mobile Hamburger Toggle Button */}
+              {/* Mobile / Tablet Menu Toggle (Visible below lg:) */}
               <button
                 id="mobile-menu-toggle-btn"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 text-[#F8FAFC] bg-[#111C2D] hover:bg-[#19263E] border border-[#273852] transition-colors"
+                className="lg:hidden p-1.5 sm:p-2 text-[#F8FAFC] bg-[#111C2D] hover:bg-[#19263E] border border-[#273852] transition-colors"
                 aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -335,27 +284,55 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile Slide-down Drawer / Navigation Menu */}
+        {/* Mobile Quick Action Strip: Immediate 1-tap top access on phones (sm:hidden) */}
+        <div
+          id="mobile-top-action-strip"
+          className="flex sm:hidden items-center justify-between px-3 py-1.5 bg-[#080E18]/90 backdrop-blur-md border-t border-[#1C283E] gap-2 select-none"
+        >
+          <button
+            id="mobile-strip-activities-btn"
+            onClick={onOpenActivitiesHub}
+            className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 border font-bold tracking-wider uppercase text-[10px] transition-colors ${
+              isActivitiesHubOpen
+                ? 'bg-yellow-500 text-slate-950 border-yellow-400'
+                : 'bg-[#111C2D] active:bg-[#19263E] border-[#273852] text-yellow-300'
+            }`}
+          >
+            <FlaskConical className={`w-3.5 h-3.5 shrink-0 ${isActivitiesHubOpen ? 'text-slate-950' : 'text-yellow-400'}`} />
+            <span>Activities Lab</span>
+          </button>
+
+          <button
+            id="mobile-strip-upload-btn"
+            onClick={onOpenUpload}
+            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-[#3B82F6] active:bg-blue-600 text-white font-bold tracking-wider uppercase text-[10px] transition-colors shadow-xs"
+          >
+            <Upload className="w-3.5 h-3.5 shrink-0" />
+            <span>Upload</span>
+          </button>
+        </div>
+
+        {/* Mobile & Tablet Slide-down Drawer / Navigation Menu */}
         {mobileMenuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden bg-[#111C2D] border-b-2 border-[#273852] p-4 space-y-4 animate-in slide-in-from-top-2 duration-150 shadow-2xl select-none"
+            className="lg:hidden bg-[#111C2D] border-b-2 border-[#273852] p-4 space-y-4 animate-in slide-in-from-top-2 duration-150 shadow-2xl select-none max-h-[80vh] overflow-y-auto"
           >
             {/* School Branding in Mobile Drawer */}
             <div className="flex items-center gap-2.5 p-2.5 bg-[#090E17] border border-[#273852]">
-              <div className="shrink-0 p-1 bg-[#2E2A72] border border-[#4840A8]/80 rounded-xs">
+              <div className="shrink-0 flex items-center justify-center">
                 <img
                   src="/kvs_andrews_ganj_logo.svg"
                   alt="Kendriya Vidyalaya Andrews Ganj"
-                  className="w-8 h-7 object-contain"
+                  className="w-7 h-6 object-contain filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-black uppercase text-white tracking-wider truncate">
+                <p className="text-[10px] font-bold uppercase text-[#E2E8F0] tracking-tight truncate">
                   KENDRIYA VIDYALAYA ANDREWS GANJ
                 </p>
-                <p className="text-[10px] text-[#38BDF8] font-semibold">
+                <p className="text-[9px] text-[#38BDF8] font-medium">
                   Class 10 Science Portal
                 </p>
               </div>
@@ -431,20 +408,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {/* Popular Notes & Handouts Shortcut */}
-            {onOpenPopularNotes && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenPopularNotes();
-                }}
-                className="w-full py-2.5 bg-[#19263E] hover:bg-[#273852] border border-[#273852] text-[#38BDF8] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors select-none"
-              >
-                <BookOpen className="w-4 h-4 text-[#38BDF8]" />
-                <span>Popular Notes &amp; Handouts</span>
-              </button>
-            )}
-
             {/* Download Figures ZIP for Mobile */}
             {onOpenDiagramsPack && (
               <button
@@ -482,6 +445,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Bookmark className="w-4 h-4 text-[#3B82F6]" />
               <span>Saved Bookmarks {bookmarkedCount > 0 ? `(${bookmarkedCount})` : ''}</span>
             </button>
+
 
             {/* Subject Shortcuts in Mobile Menu */}
             <div className="pt-2 border-t border-[#273852]">

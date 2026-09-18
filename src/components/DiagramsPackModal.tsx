@@ -131,14 +131,14 @@ export const DiagramsPackModal: React.FC<DiagramsPackModalProps> = ({
         </div>
 
         {/* Filter Navigation */}
-        <div className="px-4 sm:px-6 py-3 bg-[#090E17] border-b border-[#273852] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#090E17] border-b border-[#273852] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-xs font-bold text-slate-400 flex items-center gap-1 mr-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-400 flex items-center gap-1 mr-1 shrink-0">
               <Filter className="w-3.5 h-3.5" /> Filter:
             </span>
             <button
               onClick={() => setSelectedSubject('all')}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors shrink-0 whitespace-nowrap ${
                 selectedSubject === 'all'
                   ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
                   : 'bg-[#111C2D] text-[#94A3B8] border-[#273852] hover:text-white'
@@ -148,33 +148,33 @@ export const DiagramsPackModal: React.FC<DiagramsPackModalProps> = ({
             </button>
             <button
               onClick={() => setSelectedSubject('chemistry')}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors shrink-0 whitespace-nowrap ${
                 selectedSubject === 'chemistry'
                   ? 'bg-amber-600 text-white border-amber-500'
                   : 'bg-[#111C2D] text-[#94A3B8] border-[#273852] hover:text-white'
               }`}
             >
-              🧪 Chemistry Activities (7)
+              🧪 Chemistry ({DOWNLOADABLE_DIAGRAMS.filter(d => d.filename.startsWith('chem')).length})
             </button>
             <button
               onClick={() => setSelectedSubject('biology')}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors shrink-0 whitespace-nowrap ${
                 selectedSubject === 'biology'
                   ? 'bg-emerald-600 text-white border-emerald-500'
                   : 'bg-[#111C2D] text-[#94A3B8] border-[#273852] hover:text-white'
               }`}
             >
-              🧬 Biology Diagrams (7)
+              🧬 Biology ({DOWNLOADABLE_DIAGRAMS.filter(d => d.filename.startsWith('bio')).length})
             </button>
             <button
               onClick={() => setSelectedSubject('physics')}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-colors shrink-0 whitespace-nowrap ${
                 selectedSubject === 'physics'
                   ? 'bg-purple-600 text-white border-purple-500'
                   : 'bg-[#111C2D] text-[#94A3B8] border-[#273852] hover:text-white'
               }`}
             >
-              ⚡ Physics & Optics (8)
+              ⚡ Physics ({DOWNLOADABLE_DIAGRAMS.filter(d => d.filename.startsWith('phys') || d.filename.startsWith('env')).length})
             </button>
           </div>
 

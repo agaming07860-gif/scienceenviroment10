@@ -71,30 +71,30 @@ export const QuickRevisionHub: React.FC<QuickRevisionHubProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150">
-      <div className="bg-[#090E17] w-full max-w-5xl border-2 border-[#273852] rounded-none shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 animate-in fade-in duration-150">
+      <div className="bg-[#090E17] w-full max-w-5xl border-2 border-[#273852] rounded-none shadow-2xl flex flex-col max-h-[96vh] sm:max-h-[92vh] overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b-2 border-[#273852] flex items-center justify-between bg-[#111C2D]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#3B82F6] text-white flex items-center justify-center text-xl font-bold">
+        <div className="p-3.5 sm:p-5 border-b-2 border-[#273852] flex items-center justify-between bg-[#111C2D] gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#3B82F6] text-white flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
               ⚡
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h2 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-[#F8FAFC] truncate">
                   Quick Revision Hub
                 </h2>
-                <span className="text-[10px] font-bold uppercase tracking-widest bg-[#F4C542]/20 text-yellow-300 border border-[#F4C542] px-2 py-0.5">
+                <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-[#F4C542]/20 text-yellow-300 border border-[#F4C542] px-1.5 sm:px-2 py-0.5 shrink-0">
                   Board Master Sheet
                 </span>
               </div>
-              <p className="text-xs text-[#94A3B8] font-medium mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#94A3B8] font-medium mt-0.5 truncate">
                 Formulas, chemical reactions, and high-yield diagrams for instant recall.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={handlePrint}
               className="p-2 text-[#F8FAFC] hover:bg-[#19263E] bg-[#111C2D] border border-[#273852] rounded-none transition-colors hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
@@ -105,57 +105,82 @@ export const QuickRevisionHub: React.FC<QuickRevisionHubProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-[#F8FAFC] hover:bg-[#19263E] bg-[#111C2D] border border-[#273852] rounded-none transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 text-[#F8FAFC] hover:bg-[#19263E] bg-[#111C2D] border border-[#273852] rounded-none transition-colors flex items-center justify-center"
+              aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Tab Selector & Filter Bar */}
-        <div className="p-4 border-b border-[#273852] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#19263E]">
-          <div className="flex items-center gap-1 w-full sm:w-auto">
+        {/* Tab Selector & Filter Bar (Optimized for all mobiles) */}
+        <div className="p-2.5 sm:p-4 border-b border-[#273852] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3 bg-[#19263E]">
+          {/* Tab Selector Buttons: Equal 3-column grid on mobile, inline-flex on desktop */}
+          <div className="w-full sm:w-auto grid grid-cols-3 sm:flex sm:items-center gap-1 sm:gap-1.5">
+            {/* FORMULAS */}
             <button
               onClick={() => setActiveTab('physics')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all border select-none whitespace-nowrap ${
                 activeTab === 'physics'
-                  ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                  ? 'bg-[#3B82F6] text-white border-[#3B82F6] shadow-xs'
                   : 'bg-[#111C2D] text-[#F8FAFC] hover:bg-[#19263E] border-[#273852]'
               }`}
             >
-              <span>⚛️</span> Formulas ({allFormulas.length})
+              <span className="text-xs sm:text-sm shrink-0">⚛️</span>
+              <span className="truncate">Formulas</span>
+              <span className={`text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded font-mono font-bold shrink-0 ${
+                activeTab === 'physics' ? 'bg-blue-900/60 text-white' : 'bg-[#19263E] text-slate-300'
+              }`}>
+                ({allFormulas.length})
+              </span>
             </button>
+
+            {/* REACTIONS */}
             <button
               onClick={() => setActiveTab('chemistry')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all border select-none whitespace-nowrap ${
                 activeTab === 'chemistry'
-                  ? 'bg-[#10B981] text-white border-[#10B981]'
+                  ? 'bg-[#10B981] text-white border-[#10B981] shadow-xs'
                   : 'bg-[#111C2D] text-[#F8FAFC] hover:bg-[#19263E] border-[#273852]'
               }`}
             >
-              <span>🧪</span> Reactions ({allReactions.length})
+              <span className="text-xs sm:text-sm shrink-0">🧪</span>
+              <span className="truncate">Reactions</span>
+              <span className={`text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded font-mono font-bold shrink-0 ${
+                activeTab === 'chemistry' ? 'bg-emerald-900/60 text-white' : 'bg-[#19263E] text-slate-300'
+              }`}>
+                ({allReactions.length})
+              </span>
             </button>
+
+            {/* DIAGRAMS */}
             <button
               onClick={() => setActiveTab('biology')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border ${
+              className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all border select-none whitespace-nowrap ${
                 activeTab === 'biology'
-                  ? 'bg-[#F43F5E] text-white border-[#F43F5E]'
+                  ? 'bg-[#F43F5E] text-white border-[#F43F5E] shadow-xs'
                   : 'bg-[#111C2D] text-[#F8FAFC] hover:bg-[#19263E] border-[#273852]'
               }`}
             >
-              <span>🧬</span> Diagrams ({allDiagrams.length})
+              <span className="text-xs sm:text-sm shrink-0">🧬</span>
+              <span className="truncate">Diagrams</span>
+              <span className={`text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded font-mono font-bold shrink-0 ${
+                activeTab === 'biology' ? 'bg-rose-900/60 text-white' : 'bg-[#19263E] text-slate-300'
+              }`}>
+                ({allDiagrams.length})
+              </span>
             </button>
           </div>
 
           {/* Local Search Input */}
-          <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full sm:w-64 shrink-0">
+            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${activeTab === 'physics' ? 'formulas' : activeTab === 'chemistry' ? 'reactions' : 'diagrams'}...`}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#111C2D] border border-[#273852] rounded-none focus:outline-none focus:border-[#273852] transition-all text-[#F8FAFC]"
+              className="w-full pl-8 sm:pl-9 pr-3 py-2 min-h-[40px] text-xs bg-[#111C2D] border border-[#273852] rounded-none focus:outline-none focus:border-[#38BDF8] transition-all text-[#F8FAFC]"
             />
           </div>
         </div>

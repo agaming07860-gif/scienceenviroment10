@@ -1,0 +1,65 @@
+<svg width="240" height="96" viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <!-- Warm Flame Gradients matching user screenshot -->
+    <linearGradient id="flameYellowOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD600" />
+      <stop offset="35%" stop-color="#FF9100" />
+      <stop offset="70%" stop-color="#FF3D00" />
+      <stop offset="100%" stop-color="#D50000" />
+    </linearGradient>
+
+    <linearGradient id="basePurpleRed" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A148C" />
+      <stop offset="40%" stop-color="#7B1FA2" />
+      <stop offset="75%" stop-color="#C2185B" />
+      <stop offset="100%" stop-color="#FF5722" />
+    </linearGradient>
+
+    <linearGradient id="studentOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300" />
+      <stop offset="60%" stop-color="#FF6D00" />
+      <stop offset="100%" stop-color="#E64A19" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background card container -->
+  <rect x="1" y="1" width="238" height="94" rx="6" fill="#070B16" stroke="#22354F" stroke-width="1.5" />
+  
+  <!-- Left Flame Accent Bar -->
+  <rect x="1" y="1" width="4" height="94" rx="2" fill="url(#flameYellowOrange)" />
+
+  <!-- Embedded High-Definition Logo -->
+  <g transform="translate(14, 10)">
+    <!-- Fallback/High-Res Raster Image of official PM SHRI torch and rising students -->
+    <image href="/pm_shri_logo.png" x="0" y="0" width="76" height="76" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
+  <!-- Typography on Right Side -->
+  <g transform="translate(98, 16)">
+    <!-- Top Pill Tag: PM SHRI / पीएम श्री -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="62" height="15" rx="3" fill="#FF9933" fill-opacity="0.2" stroke="#FF9933" stroke-opacity="0.7" stroke-width="1" />
+      <text x="31" y="11" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="9" fill="#FFA726" letter-spacing="0.08em">PM SHRI</text>
+    </g>
+
+    <g transform="translate(68, 0)">
+      <rect x="0" y="0" width="60" height="15" rx="3" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="30" y="11" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="8.5" fill="#38BDF8" letter-spacing="0.05em">पीएम श्री</text>
+    </g>
+
+    <!-- Main Title: Pradhan Mantri Schools -->
+    <text x="0" y="33" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-weight="800" font-size="12.5" fill="#F8FAFC" letter-spacing="-0.01em">
+      Pradhan Mantri Schools
+    </text>
+
+    <!-- Subtitle: for Rising India -->
+    <text x="0" y="49" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-weight="700" font-size="11.5" fill="#FF9100" letter-spacing="0.02em">
+      for Rising India
+    </text>
+
+    <!-- Government of India / NEP 2020 Accreditation -->
+    <text x="0" y="63" font-family="system-ui, sans-serif" font-weight="600" font-size="8" fill="#94A3B8" letter-spacing="0.04em">
+      GOVT. OF INDIA • NEP 2020 EXEMPLAR
+    </text>
+  </g>
+</svg>
